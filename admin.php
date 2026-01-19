@@ -1,20 +1,4 @@
 <?php
-/*require_once 'database.php';
-session_start();
-
-// if logged in
-if (!isset($_SESSION['id'])) {
-  header('Location: login.php');
-  exit();
-} else {
-  // if khatia if not redirect
-  $admin = $_SESSION['name'] === 'khatia';
-  if (!$admin) {
-    header('Location: index.php');
-    exit();
-  }
-}*/
-
 require_once 'database.php';
 session_start();
 
@@ -33,7 +17,6 @@ $db = new Database();
 
 $products = $db->getProducts();
 
-// handle edit
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['edit'])) {
   $productId = $_POST['product_id'];
   $image = $_POST['image'];
@@ -42,18 +25,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['edit'])) {
 
   $db->editProduct($productId, $image, $name, $price);
 
-  // refresh the page to see changes
+
   header('Location: admin.php');
   exit();
 }
 
-// handle delete
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
   $productId = $_POST['product_id'];
 
   $db->deleteProduct($productId);
 
-  // refresh the page to see changes
+
   header('Location: admin.php');
   exit();
 }

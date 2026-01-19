@@ -8,7 +8,6 @@ if (!isset($_SESSION['id'])) {
   header('Location: login.php');
   exit();
 } else {
-  // if khatia if not redirect
   $admin = $_SESSION['username'] === 'khatia';
   if (!$admin) {
     header('Location: index.php');
@@ -21,16 +20,12 @@ $db = new Database();
 // handle add
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add'])) {
 
-  // igebs monacemebs $_POST[] masividan
-  // qvevita formidan chaiyara es ragaceebi im $_POST[] masivshi 
-  // radgan inputs " name="price" "-ebi aweria an "name="image" "
   $image = $_POST['image'];
   $name = $_POST['name'];
   $price = $_POST['price'];
   $product = new Product(null, $name, $price, $image);
   $db->addProduct($product);
 
-  // refresh to admin page
   header('Location: admin.php');
   exit();
 }

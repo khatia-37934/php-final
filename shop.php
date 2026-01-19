@@ -2,7 +2,7 @@
 require_once 'database.php';
 session_start();
 
-//id anu user id
+
 if (!isset($_SESSION['id'])) {
   header('Location: login.php');
   exit();
@@ -15,12 +15,11 @@ if (!isset($_SESSION['cart'])) {
   $_SESSION['cart'] = [];
 }
 
-// add to cart form
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id'])) {
   $productId = $_POST['product_id'];
   $userId = $_SESSION['id'];
 
-  // add to cart in session
+ 
   if (isset($_SESSION['cart'][$productId])) {
     $_SESSION['cart'][$productId] += 1;
   } else {
@@ -31,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id'])) {
   exit();
 }
 
-// tu metia 0ze daitvalos masivi tuara arc araferi
+
 $item_count = array_sum($_SESSION['cart']) > 0 ? array_sum($_SESSION['cart']) : '';
 
 ?>
@@ -54,7 +53,6 @@ $item_count = array_sum($_SESSION['cart']) > 0 ? array_sum($_SESSION['cart']) : 
   </div>
 
 
-  <!-- product list -->
   <div class="product-list">
     <?php foreach ($products as $product) : ?>
       <div class="product-item">
